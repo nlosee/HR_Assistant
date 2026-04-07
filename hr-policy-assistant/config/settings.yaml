@@ -1,0 +1,41 @@
+# HR Policy Assistant Configuration
+# Designed for on-premise deployment on UGREEN NAS
+
+# ── Document Ingestion ──
+ingestion:
+  docs_directory: "./docs/policies"
+  supported_extensions: [".md", ".txt", ".pdf"]
+  chunk_size: 500          # characters per chunk
+  chunk_overlap: 100       # overlap between chunks for context continuity
+
+# ── Vector Store (ChromaDB) ──
+vector_store:
+  persist_directory: "./data/chromadb"
+  collection_name: "hr_policies"
+  embedding_model: "all-MiniLM-L6-v2"   # runs locally, no API calls
+
+# ── Inference (Ollama) ──
+inference:
+  ollama_base_url: "http://localhost:11434"
+  model: "llama3.2"          # swap for any Ollama model
+  temperature: 0.1           # low temp for factual policy answers
+  max_tokens: 1024
+  top_k_results: 5           # number of chunks to retrieve per query
+
+# ── Prompt Management ──
+prompts:
+  active_version: "v5"       # which prompt version to use
+  versions_directory: "./src/prompts"
+
+# ── Logging ──
+logging:
+  log_directory: "./logs"
+  log_queries: true
+  log_retrievals: true
+  log_responses: true
+
+# ── NAS-Specific Settings ──
+nas:
+  # Set these when deploying to UGREEN NAS
+  data_mount_path: "/volume1/hr-assistant"  # adjust for your NAS path
+  network_accessible: false                  # keep local-only by default
